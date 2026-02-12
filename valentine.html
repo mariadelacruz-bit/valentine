@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bear Valentine 💌</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 40px;
+    }
+
+    img {
+      width: 250px;
+      margin: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      border: none;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      transition: all 0.3s ease;
+    }
+
+    #noBtn {
+      background-color: #ccc;
+    }
+
+    #message {
+      font-size: 20px;
+      color: #cc0066;
+      font-weight: bold;
+      height: 30px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will You Be My Valentine? 💖</h1>
+
+  <!-- Animated Bear GIF -->
+  <img src="https://c.tenor.com/eKomFTTw7a0AAAAC/tenor.gif" alt="Cute Bear">
+
+  <div id="message"></div>
+
+  <br>
+
+  <button id="yesBtn">Yes 💘</button>
+  <button id="noBtn">No 😢</button>
+
+  <script>
+    let yesBtn = document.getElementById("yesBtn");
+    let noBtn = document.getElementById("noBtn");
+    let message = document.getElementById("message");
+
+    let size = 20;
+    let clickCount = 0;
+
+    const messages = [
+      "Are you sure? 🥺",
+      "Really sure?? 😢",
+      "Getting really sad 🐻💔",
+      "Breaking my heart 😭",
+      "Last chance!!! 🥹",
+      "Okay now I'm crying 😭"
+    ];
+
+    noBtn.addEventListener("click", function() {
+      // Cycle messages constantly
+      message.innerText = messages[clickCount % messages.length];
+      clickCount++;
+
+      size += 10;
+      yesBtn.style.fontSize = size + "px";
+    });
+
+    yesBtn.addEventListener("click", function() {
+      document.body.innerHTML = `
+        <h1>Yayyy!! 💕</h1>
+        <img src="https://c.tenor.com/eKomFTTw7a0AAAAC/tenor.gif" width="300" alt="Happy Bear">
+        <p>Sooo happy you said YES! 🐻💖</p>
+      `;
+      startHearts();
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 30 + 20) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+
+    function startHearts() {
+      setInterval(createHeart, 200); // create a heart every 200ms
+    }
+  </script>
+
+</body>
+</html>
